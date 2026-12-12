@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+FROM python:3.14-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "-m", "uvicorn", "service:app", "--host", "0.0.0.0", "--port", "8000"]
